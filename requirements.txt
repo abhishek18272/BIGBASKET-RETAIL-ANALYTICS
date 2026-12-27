@@ -1,0 +1,8 @@
+# Packages I used for the catalogue analysis
+pandas>=2.2,<3
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+
+# Run the notebook locally
+jupyterlab>=4,<5
+ipykernel>=6,<8

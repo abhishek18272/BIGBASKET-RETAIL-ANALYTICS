@@ -1,39 +1,66 @@
-BigBasket | Retail Catalogue, Pricing & Customer Rating Analytics
-An independent exploratory data analysis (EDA) project investigating product assortment, promotional pricing, customer rating patterns and catalogue data quality using Python and Google Colab.
-Project report
-[Read the complete PDF case study](BigBasket_Retail_Analytics_Report.pdf)
-Business objectives
-- Measure catalogue diversity and identify leading categories and brands by listing count.
-- Evaluate discount penetration, promotional depth and price patterns.
-- Assess observed customer ratings and rating coverage across categories.
-- Identify missing values, potential duplicate records, inconsistent prices and statistical outliers.
-Dataset and tools
-The dataset contains 27,555 product listings and 10 attributes, covering 11 categories, 90 subcategories, 2,313 brands and 426 product types. Tools: Python, Pandas, NumPy, Matplotlib and Google Colab (Seaborn imported).
-Key findings (verified original observations)
-KPI	Result
-Total listings	27,555
-Valid pricing records	27,544
-Discounted listings	15,223 (55.27%)
-Average promotional discount	21.39%
-Discounts of at least 30%	3,810 (13.83%)
-Mean observed rating	3.94/5
-Rated listings with rating >= 4	12,345 (65.25% of rated listings)
-Missing rating share	31.34%
-Potential duplicate rows	354
-IQR-flagged values	5,664
+# BigBasket retail analysis
 
+I got two different answers when I calculated the average discount on BigBasket. One was **11.82%** and the other was **21.39%**.
 
-Beauty & Hygiene accounts for 28.55% of listings, while Kitchen, Garden & Pets has the highest average observed discount (22.16%). Fruits & Vegetables and Eggs, Meat & Fish have no observed ratings (907 listings combined). The Pearson correlation between discounts and observed ratings is -0.0714, suggesting negligible linear association.
-Methodology
-Data ingestion → inspection → data quality audit → separate cleaned copy → feature engineering → category-level analysis → branded visualizations → business recommendations.
+The difference came down to one question. Should I include products selling at full price?
 
-The original notebook uses mean-replaced prices and ratings in its valid DataFrame, which changes discount and rating KPIs. The PDF report documents both sets of results and includes the recommended correction: construct valid from original df, not df_clean, and calculate ratings from observed values. Apply this correction before reproducing the verified KPIs.
-Business recommendations
-Investigate catalogue duplicates and inconsistent prices, improve rating data coverage, and evaluate promotion effectiveness using transaction quantities and product costs. Assortment counts should not be interpreted as sales volumes.
-Running the notebook
-1. Upload BigBasket Products.csv to Google Drive's MyDrive folder.
-2. Open the project notebook in Google Colab and mount Drive.
-3. Load the CSV using the configured path and run the cells in order.
-4. Apply the validation correction documented in the PDF report for original-data KPIs.
-Limitations
-The dataset does not contain transaction quantities, dates, costs, customer identifiers or review counts. Revenue, profits, actual best sellers and promotional ROI cannot be measured. This is an independent portfolio project and does not claim actual business impact or affiliation with BigBasket. The charts use a BigBasket-inspired palette.
+[Python notebook](Big_basket.ipynb) · [Power BI dashboard](Power_Bi_Dashboard/Bigbasket_PowerBi.pbix) · [Dashboard PDF](Power_Bi_Dashboard/BigBasket_Retail_Analytics_Report.pdf) · [Project report](BigBasket_Retail_Analytics_Report.pdf)
+
+## How I calculated the discount
+
+I started with 27,555 listings. Six had no sale price and five had a sale price above the market price. I left those 11 out of the discount calculations.
+
+| What I wanted to know | Listings I used | Result |
+|---|---:|---:|
+| What was the average discount across the catalogue? | 27,544 valid prices | 11.82% |
+| What was the average discount when an item was on offer? | 15,223 discounted listings | 21.39% |
+| How often was an item discounted? | 15,223 of 27,544 | 55.27% |
+| How often was the discount at least 30%? | 3,810 of 27,544 | 13.83% |
+
+Full-price listings count as 0% in the first average. I left them out of the second.
+
+## Which category had the biggest discounts?
+
+Fruits & Vegetables had the most frequent discounts. I found a discount on 97.49% of its valid listings. Kitchen, Garden & Pets had fewer offers proportionally, at 77.47%, but its average discount was higher at 22.16% compared with 21.25%.
+
+![Average discount by category, including full-price listings](figures/category_discount.png)
+
+Beauty & Hygiene had the most listings, with 7,867 out of 27,555. That tells me how much space it takes up in this catalogue. I’d need sales quantities to see what people bought most often.
+
+## What did the ratings leave out?
+
+The average rating was 3.94 out of 5. Then I checked how many listings went into that number. **8,636 listings had no rating**, including all 557 in Fruits & Vegetables and all 350 in Eggs, Meat & Fish.
+
+![Percentage of listings with a recorded rating in each category](figures/rating_coverage.png)
+
+Of the 18,919 rated listings, 12,345 scored at least 4. That’s 65.25% of listings with a rating. The file doesn’t give review counts, so each rated listing gets the same weight.
+
+I also checked the listings rated below 3. Beauty & Hygiene had the highest count, but the comparison changed when I divided by the number of rated listings in each category.
+
+| Category | Below 3 | Rated listings | Share below 3 |
+|---|---:|---:|---:|
+| Beauty & Hygiene | 491 | 5,462 | 8.99% |
+| Kitchen, Garden & Pets | 328 | 2,508 | 13.08% |
+
+I’d look at Kitchen, Garden & Pets first to see whether a few product types account for that higher share. I’d also check why two entire categories have no ratings.
+
+## Did bigger discounts go with better ratings?
+
+The correlation was −0.0714 among listings with valid prices and a recorded rating. I found little linear relationship in this sample. To check whether promotions paid off, I’d need dates, sales quantities and costs.
+
+## Run the analysis
+
+The [CSV in the dashboard folder](Power_Bi_Dashboard/BigBasket_Products_Cleaned.csv) already contains the ten original columns. The notebook reads those columns and calculates discounts from the recorded prices. I left missing ratings blank. This is the corrected calculation discussed in the project report.
+
+From the project folder, run
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyterlab Big_basket.ipynb
+```
+
+In Colab, upload `BigBasket Products.csv` or `BigBasket_Products_Cleaned.csv` to the Files panel and run all cells. You can also keep `BigBasket Products.csv` in MyDrive.
+
+[How I checked the dashboard figures](Power_Bi_Dashboard/README.md) · [Earlier code export](Big_basket_code.pdf)
+
+I made this as an independent portfolio project. I have no affiliation with BigBasket.
