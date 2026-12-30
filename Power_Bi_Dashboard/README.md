@@ -1,8 +1,12 @@
 # How I checked the BigBasket numbers
 
-[Open the dashboard file](Bigbasket_PowerBi.pbix) · [View the PDF](BigBasket_Retail_Analytics_Report.pdf) · [Get the CSV](BigBasket_Products_Cleaned.csv)
+[Open the dashboard file](Bigbasket_PowerBi.pbix) · [Get the CSV](BigBasket_Products_Cleaned.csv)
 
-If you only want to see the pages, open the PDF. To explore the filters, open the PBIX file in Power BI Desktop. If Power BI asks for the data source, point it to the CSV in this folder.
+![Power BI overview with listing, brand, price and rating totals](previews/overview.png)
+
+[Assortment](previews/assortment.png) · [Pricing and discounts](previews/pricing.png) · [Ratings](previews/ratings.png) · [Product explorer](previews/product_explorer.png)
+
+Open the PBIX file in Power BI Desktop to use the filters. If Power BI asks for the data source, select the CSV in this folder.
 
 ## What does one row represent?
 
@@ -23,6 +27,22 @@ The [notebook](../Big_basket.ipynb) starts from the original ten columns. I reca
 | Share rated 4 or higher | Divide the number rated at least 4 by the number with a recorded rating. |
 
 For example, 5,462 of the 7,867 Beauty & Hygiene listings had ratings. I used 7,867 to calculate coverage and 5,462 to calculate the share with a rating below 3.
+
+### Why the percentages differ
+
+The overview counts 15,223 items on offer out of all 27,555 listings (55.25%). In Python I left out the 11 invalid prices. That gave me 15,223 out of 27,544 (55.27%).
+
+I also checked the sale price groups in the notebook against the dashboard CSV.
+
+| Sale price | Listings |
+|---|---:|
+| Under 100 | 7,554 |
+| 100 to below 250 | 9,236 |
+| 250 to below 500 | 6,570 |
+| 500 to below 1,000 | 2,818 |
+| 1,000 and above | 1,366 |
+
+The median sale price was 190.32 for all recorded prices and 190.01 for the valid pairs.
 
 ## Rows I’d check before removing anything
 
